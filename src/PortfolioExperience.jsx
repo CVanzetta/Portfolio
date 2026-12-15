@@ -4,7 +4,6 @@ import { cvFile } from './content';
 import POCContext from './POCContext';
 import AgentLab from './AgentLab';
 import BadmintonReplay from './BadmintonReplay';
-import OrchestrationDemo from './OrchestrationDemo';
 import WindowBar from './RetroWindow';
 import portraitUrl from './portrait-cutout-v2-540.webp';
 
@@ -48,15 +47,42 @@ export function Hero({ lang }) {
   return <section className="hero agent-hero" id="accueil" aria-labelledby="hero-title">
     <div className="agent-intro">
       <p className="agent-byline"><span aria-hidden="true">▰</span> {tx(lang, 'Charles Vanzetta / IA appliquée · Systèmes agentiques', 'Charles Vanzetta / Applied AI Engineering · Agentic Systems')}</p>
-      <h1 id="hero-title">{tx(lang, 'Je pilote', 'I build and supervise')}<br/><em>{tx(lang, 'des agents de code.', 'coding agents.')}</em></h1>
-      <p className="agent-lede">{tx(lang, 'En assurance, j’ai piloté la refonte d’une plateforme de tests. Aujourd’hui, je m’en sers pour explorer une question : comment confier du code à un agent sans lui confier la décision de livrer ?', 'I led the redesign of a test platform for an insurance team. Now I’m using it to explore a question: how do you delegate code changes to an agent while keeping the release decision in human hands?')}</p>
+      <h1 id="hero-title">{tx(lang, 'Des agents de code.', 'Coding agents.')}<br/><em>{tx(lang, 'Des résultats vérifiables.', 'Verifiable results.')}</em></h1>
+      <p className="agent-lede">{tx(lang, 'J’ai piloté la refonte et co-développé une plateforme de tests en assurance. J’explore comment des agents peuvent reprendre les tâches répétitives et laisser aux ingénieurs les preuves dont ils ont besoin pour décider.', 'I led the refactor and co-built a regression testing platform in insurance. I explore how agents can take on repetitive work and give engineers the evidence they need to decide what ships.')}</p>
       <div className="agent-actions">
         <a className="agent-primary" href="#poc-qa">{tx(lang, 'Voir le cas en entreprise', 'See the workplace case study')}</a>
         <a className="agent-cv" href="#cang-jie">{tx(lang, 'Découvrir Cang Jié', 'Explore Cang Jié')}</a>
         <a className="agent-cv" href={asset(cvFile(lang))} download>{tx(lang, 'Télécharger mon CV', 'Download my CV')}</a>
       </div>
     </div>
-    <OrchestrationDemo lang={lang}/>
+    <ReviewWorkbench lang={lang}/>
+  </section>;
+}
+
+function ReviewWorkbench({ lang }) {
+  const en = lang === 'en';
+  const entries = en ? [
+    ['01', 'Delegate a specific change', 'Add a regression test for duplicate submissions. Reuse an existing fixture and stay within the test files.'],
+    ['02', 'Stop at the permission boundary', 'The agent proposes changing application code. I reject the expansion: this task is about reproducing the bug, not fixing it.'],
+    ['03', 'Review the evidence, then decide', 'The test fails on the buggy revision and passes against a fixed reference. I can now review the diff before approving the test.'],
+  ] : [
+    ['01', 'Déléguer une modification précise', 'Ajouter un test de non-régression pour un envoi en double. Réutiliser une fixture et ne modifier que les fichiers de test.'],
+    ['02', 'S’arrêter à la limite des droits', 'L’agent propose de toucher au code de l’application. Je refuse : ici, il doit reproduire le défaut, pas le corriger.'],
+    ['03', 'Examiner les preuves, puis décider', 'Le test échoue sur la version qui contient le défaut et passe sur une version corrigée de référence. Je peux relire le diff avant de valider le test.'],
+  ];
+  return <section className="retro-window review-workbench" aria-labelledby="review-title">
+    <WindowBar title="review.log" detail={en ? 'Illustrative scenario' : 'Scénario fictif'}/>
+    <div className="review-body">
+      <h2 id="review-title">{en ? 'The review workbench' : 'Le carnet de contrôle'}</h2>
+      <p>{en ? 'A concrete example of what I would delegate, and what I would still decide.' : 'Un exemple de ce que je déléguerais et des décisions que je garderais.'}</p>
+      <ol>
+        {entries.map(([number, title, description]) => <li key={number}><details>
+          <summary><span className="review-pixel" aria-hidden="true">{number}</span><strong>{title}</strong><span className="plus" aria-hidden="true">+</span></summary>
+          <p>{description}</p>
+        </details></li>)}
+      </ol>
+      <a href="#agentique">{en ? 'Compare three orchestration strategies ↓' : 'Comparer trois stratégies d’orchestration ↓'}</a>
+    </div>
   </section>;
 }
 
@@ -117,8 +143,8 @@ export function BadmintonProject({ lang }) {
 }
 
 const topics = [
+  { id: 'poc-qa', fr: 'Cas en entreprise', en: 'Workplace case study' },
   { id: 'cang-jie', fr: 'Cang Jié', en: 'Cang Jié' },
-  { id: 'poc-qa', fr: 'Agent Playwright', en: 'Playwright agent' },
   { id: 'yolo-badminton', fr: 'YOLO Badminton', en: 'YOLO Badminton' },
   { id: 'pdf-verifier', fr: 'PDF Verifier', en: 'PDF Verifier' },
   { id: 'algovisualizer', fr: 'AlgoVisualizer', en: 'AlgoVisualizer' },
@@ -177,7 +203,7 @@ export function ProfessionalPOC({ lang }) {
     <WindowBar title="playwright-agent.exe" detail={en ? 'Workplace proof of concept' : 'POC en entreprise'}/>
     <div className="poc-overview retro-project-body">
       <div className="poc-overview-copy">
-        <h3 id="poc-title">{en ? 'An agent that evolves the test suite' : 'Un agent qui fait évoluer les tests'}</h3>
+        <h3 id="poc-title">{en ? 'From a test platform to an agent prototype' : 'D’une plateforme de tests à un POC agentique'}</h3>
         <p>{en ? 'I led the refactor and co-built the Playwright and TypeScript platform. The proof of concept explores how an agent can take a tester’s request, reuse the existing architecture, and add or update a test before running it and reporting the result.' : 'J’ai piloté la refonte et co-développé la plateforme en Playwright et TypeScript. Le POC explore comment un agent peut partir d’une demande du testeur, réutiliser l’architecture en place, puis ajouter ou modifier un test avant de le lancer et de rendre compte du résultat.'}</p>
         <p className="poc-transverse">{en ? 'I also contribute to a group of around ten people with a cross-functional view of the proof of concept and its integration into the company.' : 'Je participe aussi à un groupe d’environ dix personnes avec une vision transverse du POC et de son intégration dans l’entreprise.'}</p>
         <details className="agent-skill-preview">
@@ -202,7 +228,7 @@ export function ProfessionalPOC({ lang }) {
       <div className="poc-contribution">
         <span className="mono">{tx(lang, 'MA CONTRIBUTION', 'MY CONTRIBUTION')}</span>
         <h4>{tx(lang, 'Le socle Playwright utilisé par l’agent.', 'The Playwright foundation used by the agent.')}</h4>
-        <p>{tx(lang, 'J’ai développé ce socle d’automatisation en Playwright / TypeScript. Le POC s’appuie sur lui pour agir dans l’application et lancer les tests.', 'I developed this automation foundation in Playwright / TypeScript. The proof of concept uses it to interact with the application and run tests.')}</p>
+        <p>{tx(lang, 'J’ai piloté la refonte et co-développé ce socle en Playwright et TypeScript. Le POC s’appuie sur lui pour agir dans l’application et lancer les tests.', 'I led the refactor and co-built this automation foundation in Playwright and TypeScript. The proof of concept uses it to interact with the application and run tests.')}</p>
         <dl className="poc-stack">
           <div><dt>Playwright / TypeScript</dt><dd>{tx(lang, 'Navigation, scénarios de test et intégration CI/CD.', 'Navigation, test scenarios, and CI/CD integration.')}</dd></div>
           <div><dt>Python / FastAPI</dt><dd>{tx(lang, 'Orchestration du POC et couche API autour du dispositif.', 'Proof of concept orchestration and its API layer.')}</dd></div>
@@ -211,7 +237,7 @@ export function ProfessionalPOC({ lang }) {
       </div>
     </div>
     <div className="poc-scope">
-      <section><span className="scope-label">{en ? 'EXISTS TODAY' : 'EXISTANT'}</span><h4>{en ? 'An automation foundation.' : 'Un socle d’automatisation.'}</h4><p>{en ? 'The Playwright / TypeScript foundation I developed, with test work and CI/CD integration.' : 'Le socle Playwright / TypeScript que j’ai développé, le travail sur les tests et leur intégration CI/CD.'}</p></section>
+      <section><span className="scope-label">{en ? 'EXISTS TODAY' : 'EXISTANT'}</span><h4>{en ? 'An automation foundation.' : 'Un socle d’automatisation.'}</h4><p>{en ? 'The Playwright and TypeScript foundation I co-developed, with test work and CI/CD integration.' : 'Le socle Playwright et TypeScript que j’ai co-développé, le travail sur les tests et leur intégration CI/CD.'}</p></section>
       <section><span className="scope-label">{en ? 'PROTOTYPE' : 'EN POC'}</span><h4>{en ? 'An agent connected to testing.' : 'Un agent relié aux tests.'}</h4><p>{en ? 'Jira analysis, application access via Playwright, test writing or updates, and test execution through Python orchestration.' : 'Analyse Jira, accès à l’application via Playwright, écriture ou modification des tests et lancement via une orchestration Python.'}</p></section>
       <section><span className="scope-label">{en ? 'TARGET' : 'OBJECTIF'}</span><h4>{en ? 'From request to report.' : 'De la demande au compte rendu.'}</h4><p>{en ? 'Prepare or create the right contract, run the scenario, analyze the result, and return evidence. End-to-end autonomy is not claimed.' : 'Préparer ou créer le bon contrat, exécuter le scénario, analyser le résultat et restituer une preuve. L’autonomie de bout en bout n’est pas revendiquée.'}</p></section>
     </div>
@@ -219,7 +245,6 @@ export function ProfessionalPOC({ lang }) {
       <div className="poc-workflow-heading"><h4>{en ? 'The intended workflow' : 'Le parcours visé'}</h4><span className="mono">{en ? 'PROOF OF CONCEPT / TARGET FLOW' : 'POC / PARCOURS CIBLE'}</span></div>
       <ol aria-label={en ? 'Intended workflow, not a claim of a fully autonomous system' : 'Parcours cible, sans revendication d’autonomie complète'}>{steps.map((step, index) => <li key={index}><span className="mono">0{index + 1}</span><strong>{step}</strong>{index < steps.length - 1 && <span className="flow-arrow" aria-hidden="true">→</span>}</li>)}</ol>
     </div>
-    {demoMedia.playwright.video && <DemoVideo media={demoMedia.playwright} lang={lang} title={en ? 'AI agent × Playwright' : 'Agent IA × Playwright'} description={en ? 'Recording of the internal proof of concept.' : 'Enregistrement du POC interne.'}/>}
     <POCContext lang={lang}/>
     </ProjectDetails>
   </article>;

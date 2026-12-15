@@ -15,7 +15,6 @@ export default defineConfig({
   base: '/Portfolio/',
   define: {
     'import.meta.env.PORTFOLIO_MEDIA': JSON.stringify({
-      playwright: demo('ai-playwright-demo'),
       algorithms: demo('algo-visualizer-demo'),
     }),
   },

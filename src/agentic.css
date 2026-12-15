@@ -562,3 +562,24 @@ main > .section { padding-block: 0; margin-bottom: clamp(46px, 7vw, 90px); }
   .profile-portrait { width: min(100%, 285px); }
   .profile-steps li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The review log is a reading surface, not a second animated demo. */
+.review-workbench { align-self: center; min-width: 0; }
+.review-body { padding: clamp(16px, 2.75vw, 36px); }
+.review-body h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -.05em; line-height: 1.15; }
+.review-body p { margin-top: 10px; color: var(--muted); line-height: 1.55; }
+.review-body ol { list-style: none; padding: 0; margin: 20px 0; }
+.review-body li { border-top: 1px solid var(--line); }
+.review-body li:last-child { border-bottom: 1px solid var(--line); }
+.review-body summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px 0; }
+.review-body summary:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.review-body details[open] p { padding: 0 0 14px; margin-top: 2px; }
+.review-pixel { background: var(--acid); color: var(--ink); padding: 2px 6px; border: 1px solid currentColor; box-shadow: 2px 2px 0 var(--ink); font: 600 .8rem/1.5 var(--mono); }
+.review-body a { display: inline-block; padding: 5px 0; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .agent-hero h1 { font-size: clamp(2.35rem, 9.1vw, 4.5rem); }
+  .hobby-grid { grid-template-columns: minmax(0, 1fr); }
+  .hobby { min-width: 0; overflow-wrap: anywhere; }
+  .hobby-heading, .mahjong-heading { flex-wrap: wrap; }
+}
