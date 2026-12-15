@@ -6,10 +6,11 @@ import { projectTranslations, secondaryTranslations } from './content.en';
 import './style.css';
 import './editorial.css';
 import './agentic.css';
-import { SiteHeader, SiteLogo, Hero, BadmintonProject, TopicNav, ProjectDetails, AlgoShowcase, ProfessionalPOC, AboutSection, usePageExperience } from './PortfolioExperience';
+import { SiteHeader, SiteLogo, Hero, CangJieProject, BadmintonProject, TopicNav, ProjectDetails, AlgoShowcase, ProfessionalPOC, AboutSection, usePageExperience } from './PortfolioExperience';
 import SnakeEvolution from './SnakeEvolution';
 import AnalyticsConsent from './AnalyticsConsent';
 import WindowBar from './RetroWindow';
+import OrchestrationDemo from './OrchestrationDemo';
 import HobbyIcon from './HobbyIcon';
 
 const asset = (name) => `${import.meta.env.BASE_URL}${name}`;
@@ -177,10 +178,10 @@ function App() {
   const localizedSecondary = lang === 'en' ? secondary.map((project, index) => ({ ...project, ...secondaryTranslations[index] })) : secondary;
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = tx(lang, 'Charles Vanzetta — Développement logiciel & IA agentique', 'Charles Vanzetta — Software development & agentic AI');
+    document.title = tx(lang, 'Charles Vanzetta — IA appliquée · Systèmes agentiques', 'Charles Vanzetta — Applied AI Engineering · Agentic Systems');
     const metadata = {
       'meta[name="description"]': tx(lang, 'Portfolio de Charles Vanzetta : IA agentique, automatisation et vision par ordinateur. Comparez des stratégies d’orchestration et découvrez les projets Playwright et YOLO Badminton.', 'Charles Vanzetta’s portfolio: agentic AI, automation, and computer vision. Compare orchestration strategies and explore the Playwright and YOLO Badminton projects.'),
-      'meta[property="og:title"]': tx(lang, 'Charles Vanzetta — Du code aux preuves.', 'Charles Vanzetta — Code backed by evidence.'),
+      'meta[property="og:title"]': document.title,
       'meta[property="og:description"]': tx(lang, 'IA agentique, automatisation et vision par ordinateur. Projets et démonstrations interactives.', 'Agentic AI, automation, and computer vision. Projects and interactive demos.'),
       'meta[property="og:locale"]': lang === 'en' ? 'en_US' : 'fr_FR',
     };
@@ -191,7 +192,7 @@ function App() {
     try { localStorage.setItem('portfolio-language', next); } catch { /* Keep the choice for this visit. */ }
     const url = new URL(window.location.href);
     if (next === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    if (url.protocol !== 'file:') window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   }
   return <>
     <a className="skip" href="#main">{tx(lang, 'Aller au contenu', 'Skip to content')}</a>
@@ -202,6 +203,7 @@ function App() {
       <TopicNav lang={lang}/>
       <div className="project-list">
         <ProfessionalPOC lang={lang}/>
+        <CangJieProject lang={lang}/>
         <BadmintonProject lang={lang}/>
         {localizedProjects.map(project => <Project project={project} lang={lang} key={project.id}/>)}
         <div className="more-projects retro-window">
@@ -211,6 +213,10 @@ function App() {
           </ProjectDetails>)}
         </div>
       </div>
+    </section>
+    <section className="section" aria-labelledby="orchestration-title">
+      <div className="section-title"><h2 id="orchestration-title">{tx(lang, 'Le labo d’orchestration', 'Orchestration lab')}</h2></div>
+      <OrchestrationDemo lang={lang}/>
     </section>
     <AboutSection lang={lang}/>
     <section className="method section retro-window"><WindowBar title="methode.txt" detail={tx(lang, 'Une façon de travailler', 'How I work')}/><div className="section-title"><div><h2>{tx(lang, 'Rendre le résultat', 'Make the result')}<br/><em>{tx(lang, 'vérifiable.', 'verifiable.')}</em></h2></div><p>{tx(lang, 'Du problème initial aux limites du système,', 'From the initial problem to the system’s limitations,')}<br className="desktop"/> {tx(lang, 'chaque étape doit pouvoir s’expliquer.', 'every step should be explainable.')}</p></div><div className="method-grid"><div><span>{tx(lang, '01 / COMPRENDRE', '01 / UNDERSTAND')}</span><h3>{tx(lang, 'Définir ce qu’on contrôle.', 'Define what to check.')}</h3><p>{tx(lang, 'Dans PDF Verifier, une règle explicite ce que le document doit contenir.', 'In PDF Verifier, a rule specifies what the document must contain.')}</p></div><div><span>{tx(lang, '02 / CONSTRUIRE', '02 / BUILD')}</span><h3>{tx(lang, 'Séparer les responsabilités.', 'Separate responsibilities.')}</h3><p>{tx(lang, 'Dans AlgoVisualizer, le calcul des étapes est séparé de leur affichage.', 'In AlgoVisualizer, step calculation is separate from rendering.')}</p></div><div><span>{tx(lang, '03 / ÉVALUER', '03 / EVALUATE')}</span><h3>{tx(lang, 'Regarder aussi les échecs.', 'Study failures too.')}</h3><p>{tx(lang, 'Dans Snake AI, la limite de perception est documentée au lieu d’être cachée.', 'In Snake AI, the perception limitation is documented rather than hidden.')}</p></div><div><span>{tx(lang, '04 / RENDRE UTILISABLE', '04 / MAKE IT USEFUL')}</span><h3>{tx(lang, 'Penser au suivi.', 'Plan for monitoring.')}</h3><p>{tx(lang, 'Dans ENERVISION, mon périmètre inclut la mise en place du modèle et l’alerting.', 'In ENERVISION, my scope includes model deployment and alerting.')}</p></div></div></section>
