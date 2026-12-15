@@ -177,10 +177,10 @@ function App() {
   const localizedSecondary = lang === 'en' ? secondary.map((project, index) => ({ ...project, ...secondaryTranslations[index] })) : secondary;
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = tx(lang, 'Charles Vanzetta — Développement logiciel & IA agentique', 'Charles Vanzetta — Software development & agentic AI');
+    document.title = tx(lang, 'Charles Vanzetta — IA appliquée · Systèmes agentiques', 'Charles Vanzetta — Applied AI Engineering · Agentic Systems');
     const metadata = {
       'meta[name="description"]': tx(lang, 'Portfolio de Charles Vanzetta : IA agentique, automatisation et vision par ordinateur. Comparez des stratégies d’orchestration et découvrez les projets Playwright et YOLO Badminton.', 'Charles Vanzetta’s portfolio: agentic AI, automation, and computer vision. Compare orchestration strategies and explore the Playwright and YOLO Badminton projects.'),
-      'meta[property="og:title"]': tx(lang, 'Charles Vanzetta — Du code aux preuves.', 'Charles Vanzetta — Code backed by evidence.'),
+      'meta[property="og:title"]': document.title,
       'meta[property="og:description"]': tx(lang, 'IA agentique, automatisation et vision par ordinateur. Projets et démonstrations interactives.', 'Agentic AI, automation, and computer vision. Projects and interactive demos.'),
       'meta[property="og:locale"]': lang === 'en' ? 'en_US' : 'fr_FR',
     };

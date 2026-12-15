@@ -30,7 +30,7 @@ export function SiteHeader({ lang, onLanguageChange }) {
   }, []);
   return <header ref={header} className={`header editorial-header ${scrolled ? 'is-scrolled' : ''}`}>
     <SiteLogo lang={lang}/>
-    <span className="header-label">CHARLES VANZETTA<br/><span>{tx(lang, 'DÉVELOPPEMENT & IA', 'DEVELOPMENT & AI')}</span></span>
+    <span className="header-label">CHARLES VANZETTA<br/><span>{tx(lang, 'IA APPLIQUÉE', 'APPLIED AI ENGINEERING')}</span></span>
     <nav aria-label={tx(lang, 'Navigation principale', 'Main navigation')}>
       <a href="#agentique">{tx(lang, 'IA agentique', 'Agentic AI')}</a>
       <a href="#projets">{tx(lang, 'Projets', 'Projects')}</a>
@@ -47,11 +47,12 @@ export function SiteHeader({ lang, onLanguageChange }) {
 export function Hero({ lang }) {
   return <section className="hero agent-hero" id="accueil" aria-labelledby="hero-title">
     <div className="agent-intro">
-      <p className="agent-byline"><span aria-hidden="true">▰</span> {tx(lang, 'Charles Vanzetta / Développeur', 'Charles Vanzetta / Developer')}</p>
+      <p className="agent-byline"><span aria-hidden="true">▰</span> {tx(lang, 'Charles Vanzetta / IA appliquée · Systèmes agentiques', 'Charles Vanzetta / Applied AI Engineering · Agentic Systems')}</p>
       <h1 id="hero-title">{tx(lang, 'Je pilote', 'I build and supervise')}<br/><em>{tx(lang, 'des agents de code.', 'coding agents.')}</em></h1>
-      <p className="agent-lede">{tx(lang, 'Je définis la tâche, je la délègue à des agents et je vérifie le résultat avant livraison. La démonstration ci-dessous compare trois façons de faire sur la même tâche.', 'I define the task, delegate implementation to agents, and verify the result before delivery. The demo below compares three ways to run the same task.')}</p>
+      <p className="agent-lede">{tx(lang, 'En assurance, j’ai piloté la refonte d’une plateforme de tests. Aujourd’hui, je m’en sers pour explorer une question : comment confier du code à un agent sans lui confier la décision de livrer ?', 'I led the redesign of a test platform for an insurance team. Now I’m using it to explore a question: how do you delegate code changes to an agent while keeping the release decision in human hands?')}</p>
       <div className="agent-actions">
-        <a className="agent-primary" href="#projets">{tx(lang, 'Explorer mes projets', 'Explore my projects')}</a>
+        <a className="agent-primary" href="#poc-qa">{tx(lang, 'Voir le cas en entreprise', 'See the workplace case study')}</a>
+        <a className="agent-cv" href="#cang-jie">{tx(lang, 'Découvrir Cang Jié', 'Explore Cang Jié')}</a>
         <a className="agent-cv" href={asset(cvFile(lang))} download>{tx(lang, 'Télécharger mon CV', 'Download my CV')}</a>
       </div>
     </div>
@@ -60,27 +61,39 @@ export function Hero({ lang }) {
 }
 
 export function CangJieProject({ lang }) {
+  const en = lang === 'en';
   return <article className="project retro-window" id="cang-jie" aria-labelledby="cang-jie-title">
-    <WindowBar title="cang-jie.exe" detail={tx(lang, 'Projet personnel · démo locale', 'Personal project · local demo')}/>
-    <div className="project-content">
-      <p className="project-kicker">{tx(lang, 'ORCHESTRATION & CONTRÔLE HUMAIN', 'AGENT ORCHESTRATION & HUMAN OVERSIGHT')}</p>
-      <h3 id="cang-jie-title">Cang Jié</h3>
-      <p>{tx(lang, 'Je construis une console pour confier une tâche à des agents de code, suivre leurs actions et intervenir avant qu’une décision difficile à annuler ne soit prise.', 'I’m building a console for delegating coding tasks, following what agents do, and stepping in before a hard-to-reverse decision.')}</p>
-      <div className="case-study">
-        <h4>{tx(lang, 'Ce que montre la démo', 'What the demo proves')}</h4>
-        <p>{tx(lang, 'Sur un exemple fictif, le premier essai passe un test sur deux. Après correction, les deux passent. Le journal horodaté permet de suivre le résultat de chaque essai. La console permet de traiter une demande d’autorisation et d’ajouter une note à la tâche.', 'On a synthetic task, the first attempt passes one of two tests. After a correction, both pass. A timestamped timeline shows each outcome. The console lets a human review a permission request and add a task note.')}</p>
-        <h4>{tx(lang, 'Ce qui reste à prouver', 'What remains unproven')}</h4>
-        <p>{tx(lang, 'Le scénario tourne en local. Il ne valide pas encore la connexion à des agents externes ni la transmission des notes à un agent en cours d’exécution.', 'The scenario runs locally. It does not yet verify a live agent connection or show that a running agent can receive and act on an operator’s note.')}</p>
-        <h4>{tx(lang, 'Les compétences qui vont compter', 'The skills that will matter')}</h4>
-        <p>{tx(lang, 'Mon hypothèse : à mesure que l’implémentation se délègue, la difficulté se déplace vers les décisions, les preuves et les exceptions. L’ingénieur reste responsable de ce qui part en production.', 'My thesis: as more implementation can be delegated, the hard work shifts toward decisions, evidence, and exceptions. Engineers remain accountable for what ships.')}</p>
-        <ul>
-          <li>{tx(lang, 'Cadrer et déléguer : décrire le résultat attendu, les droits accordés et le moment où l’agent doit demander de l’aide. La console illustre déjà le passage de main pour une autorisation.', 'Specify and delegate: define the expected outcome, the permissions granted, and when the agent must ask for help. The console already demonstrates a permission handoff.')}</li>
-          <li>{tx(lang, 'Vérifier : les tests CI couvrent les régressions connues, mais pas toutes les erreurs d’un agent. Prochaine preuve : comparer plusieurs exécutions sur des tâches fictives et vérifier que l’agent sait s’arrêter quand l’information manque.', 'Verify: CI covers known regressions, but not every agent failure. Next proof point: compare repeat runs on synthetic tasks and check that the agent stops when evidence is missing.')}</li>
-          <li>{tx(lang, 'Observer et intervenir : un journal aide à comprendre un échec. La suite est de mesurer durée, coût et reprises humaines sur une exécution réelle, et de montrer qu’un opérateur peut la mettre en pause ou la réorienter.', 'Observe and intervene: a timeline helps explain a failure. The next step is to measure runtime, cost, and human rework on a live run, then show that an operator can pause or redirect it.')}</li>
-        </ul>
-        <h4>{tx(lang, 'Le rôle de l’ingénieur', 'Where the engineer fits')}</h4>
-        <p>{tx(lang, 'Écrire du code reste utile. Quand un agent peut prendre en charge l’implémentation, je définis les critères d’acceptation, je limite ses droits et je m’appuie sur les tests et la revue du diff pour décider de livrer ou de reprendre le travail.', 'Writing code still matters. When an agent can take on implementation, I define acceptance criteria, limit its permissions, and use test results and diff review to decide whether to ship or intervene.')}</p>
+    <WindowBar title="cang-jie.exe" detail={en ? 'Personal project · local demo' : 'Projet personnel · démo locale'}/>
+    <div className="retro-project-body">
+      <div>
+        <p className="project-kicker">{en ? 'CODING AGENT SUPERVISION' : 'SUPERVISION D’AGENTS DE CODE'}</p>
+        <h3 id="cang-jie-title">Cang Jié</h3>
+        <p className="project-summary">{en
+          ? 'When several agents work in parallel, which task needs my attention? I’m building a console that brings test results, permission requests and review notes together for each task.'
+          : 'Quand plusieurs agents travaillent en parallèle, quelle tâche mérite mon attention ? Je construis une console qui regroupe les résultats de tests, les demandes d’autorisation et les notes de revue par tâche.'}</p>
+        <ProjectDetails title={en ? 'Three skills for leading a team of agents' : 'Trois compétences pour piloter des agents'}>
+          <div className="case-study">
+            <p>{en
+              ? 'As agents write more code, I expect review time to become the bottleneck. Here’s how I’d decide where to spend it.'
+              : 'Si les agents écrivent davantage de code, je pense que le temps de revue deviendra la ressource rare. Voilà comment je choisirais où le consacrer.'}</p>
+            <h4>{en ? 'Set boundaries before delegating' : 'Fixer les limites avant de déléguer'}</h4>
+            <p>{en ? 'An agent can edit a test. If it needs to change the acceptance criteria to make that test pass, it must stop and ask.' : 'Un agent peut modifier un test. S’il doit changer les critères d’acceptation pour le faire passer, il doit s’arrêter et demander mon accord.'}</p>
+            <h4>{en ? 'Check what the tests actually prove' : 'Évaluer ce que les tests prouvent'}</h4>
+            <p>{en ? 'I’d run the new test against the old code first. If it already passes, I need to check whether it ever detected the bug.' : 'Je lancerais le nouveau test sur le code avant correction. S’il passe déjà, je dois vérifier qu’il détecte bien le défaut.'}</p>
+            <h4>{en ? 'Choose when to take over' : 'Savoir quand reprendre la main'}</h4>
+            <p>{en ? 'I’d compare several runs on the same task, counting retries, cost and human review time. Two agents can finish faster yet leave more work for the reviewer.' : 'Je comparerais plusieurs essais sur une même tâche : nombre de reprises, coût et temps de revue humaine. Deux agents peuvent finir plus vite tout en me laissant plus de travail de vérification.'}</p>
+          </div>
+        </ProjectDetails>
       </div>
+      <figure className="task-trace">
+        <figcaption>{en ? 'Example from the local demo · synthetic task' : 'Exemple de la démo locale · tâche fictive'}</figcaption>
+        <ol>
+          <li><strong>1/2</strong><span>{en ? 'First attempt: one test fails.' : 'Premier essai : un test échoue.'}</span></li>
+          <li><strong>2/2</strong><span>{en ? 'After the fix: both tests pass.' : 'Après correction : les deux tests passent.'}</span></li>
+        </ol>
+        <p>{en ? 'The log timestamps each attempt. I can review a permission request and leave a note on the task.' : 'Le journal horodate chaque essai. Je peux traiter une demande d’autorisation et laisser une note sur la tâche.'}</p>
+        <p><strong>{en ? 'Next check: ' : 'Prochaine vérification : '}</strong>{en ? 'Can a running agent receive my note and change course? This local example doesn’t demonstrate that.' : 'Un agent en cours d’exécution peut-il recevoir ma note et changer de direction ? Cet exemple local ne le démontre pas.'}</p>
+      </figure>
     </div>
   </article>;
 }
@@ -165,7 +178,7 @@ export function ProfessionalPOC({ lang }) {
     <div className="poc-overview retro-project-body">
       <div className="poc-overview-copy">
         <h3 id="poc-title">{en ? 'An agent that evolves the test suite' : 'Un agent qui fait évoluer les tests'}</h3>
-        <p>{en ? 'I built the Playwright / TypeScript foundation. The proof of concept explores how an agent can take a tester’s request, reuse the existing architecture, and add or update a test before running it and reporting the result.' : 'J’ai conçu le socle Playwright / TypeScript. Le POC explore comment un agent peut partir d’une demande du testeur, réutiliser l’architecture en place, puis ajouter ou modifier un test avant de le lancer et de rendre compte du résultat.'}</p>
+        <p>{en ? 'I led the refactor and co-built the Playwright and TypeScript platform. The proof of concept explores how an agent can take a tester’s request, reuse the existing architecture, and add or update a test before running it and reporting the result.' : 'J’ai piloté la refonte et co-développé la plateforme en Playwright et TypeScript. Le POC explore comment un agent peut partir d’une demande du testeur, réutiliser l’architecture en place, puis ajouter ou modifier un test avant de le lancer et de rendre compte du résultat.'}</p>
         <p className="poc-transverse">{en ? 'I also contribute to a group of around ten people with a cross-functional view of the proof of concept and its integration into the company.' : 'Je participe aussi à un groupe d’environ dix personnes avec une vision transverse du POC et de son intégration dans l’entreprise.'}</p>
         <details className="agent-skill-preview">
           <summary>{en ? 'Agent architecture · QA skill' : 'Architecture agentique · skill QA'}</summary>
