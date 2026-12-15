@@ -48,8 +48,8 @@ export function Hero({ lang }) {
   return <section className="hero agent-hero" id="accueil" aria-labelledby="hero-title">
     <div className="agent-intro">
       <p className="agent-byline"><span aria-hidden="true">▰</span> {tx(lang, 'Charles Vanzetta / Développeur', 'Charles Vanzetta / Developer')}</p>
-      <h1 id="hero-title">{tx(lang, 'Je construis', 'I build')}<br/><em>{tx(lang, 'des agents IA.', 'AI agents.')}</em></h1>
-      <p className="agent-lede">{tx(lang, 'Je développe des agents qui s’appuient sur des outils existants. Suivez une même tâche dans trois circuits, du choix du modèle aux contrôles avant livraison.', 'I build agents that use existing tools. Follow the same task through three workflows, from model selection to the checks before delivery.')}</p>
+      <h1 id="hero-title">{tx(lang, 'Je pilote', 'I build and supervise')}<br/><em>{tx(lang, 'des agents de code.', 'coding agents.')}</em></h1>
+      <p className="agent-lede">{tx(lang, 'Je définis la tâche, je la délègue à des agents et je vérifie le résultat avant livraison. La démonstration ci-dessous compare trois façons de faire sur la même tâche.', 'I define the task, delegate implementation to agents, and verify the result before delivery. The demo below compares three ways to run the same task.')}</p>
       <div className="agent-actions">
         <a className="agent-primary" href="#projets">{tx(lang, 'Explorer mes projets', 'Explore my projects')}</a>
         <a className="agent-cv" href={asset(cvFile(lang))} download>{tx(lang, 'Télécharger mon CV', 'Download my CV')}</a>
@@ -57,6 +57,32 @@ export function Hero({ lang }) {
     </div>
     <OrchestrationDemo lang={lang}/>
   </section>;
+}
+
+export function CangJieProject({ lang }) {
+  return <article className="project retro-window" id="cang-jie" aria-labelledby="cang-jie-title">
+    <WindowBar title="cang-jie.exe" detail={tx(lang, 'Projet personnel · démo locale', 'Personal project · local demo')}/>
+    <div className="project-content">
+      <p className="project-kicker">{tx(lang, 'ORCHESTRATION & CONTRÔLE HUMAIN', 'AGENT ORCHESTRATION & HUMAN OVERSIGHT')}</p>
+      <h3 id="cang-jie-title">Cang Jié</h3>
+      <p>{tx(lang, 'Je construis une console pour confier une tâche à des agents de code, suivre leurs actions et intervenir avant qu’une décision difficile à annuler ne soit prise.', 'I’m building a console for delegating coding tasks, following what agents do, and stepping in before a hard-to-reverse decision.')}</p>
+      <div className="case-study">
+        <h4>{tx(lang, 'Ce que montre la démo', 'What the demo proves')}</h4>
+        <p>{tx(lang, 'Sur un exemple fictif, le premier essai passe un test sur deux. Après correction, les deux passent. Le journal horodaté permet de suivre le résultat de chaque essai. La console permet de traiter une demande d’autorisation et d’ajouter une note à la tâche.', 'On a synthetic task, the first attempt passes one of two tests. After a correction, both pass. A timestamped timeline shows each outcome. The console lets a human review a permission request and add a task note.')}</p>
+        <h4>{tx(lang, 'Ce qui reste à prouver', 'What remains unproven')}</h4>
+        <p>{tx(lang, 'Le scénario tourne en local. Il ne valide pas encore la connexion à des agents externes ni la transmission des notes à un agent en cours d’exécution.', 'The scenario runs locally. It does not yet verify a live agent connection or show that a running agent can receive and act on an operator’s note.')}</p>
+        <h4>{tx(lang, 'Les compétences qui vont compter', 'The skills that will matter')}</h4>
+        <p>{tx(lang, 'Mon hypothèse : à mesure que l’implémentation se délègue, la difficulté se déplace vers les décisions, les preuves et les exceptions. L’ingénieur reste responsable de ce qui part en production.', 'My thesis: as more implementation can be delegated, the hard work shifts toward decisions, evidence, and exceptions. Engineers remain accountable for what ships.')}</p>
+        <ul>
+          <li>{tx(lang, 'Cadrer et déléguer : décrire le résultat attendu, les droits accordés et le moment où l’agent doit demander de l’aide. La console illustre déjà le passage de main pour une autorisation.', 'Specify and delegate: define the expected outcome, the permissions granted, and when the agent must ask for help. The console already demonstrates a permission handoff.')}</li>
+          <li>{tx(lang, 'Vérifier : les tests CI couvrent les régressions connues, mais pas toutes les erreurs d’un agent. Prochaine preuve : comparer plusieurs exécutions sur des tâches fictives et vérifier que l’agent sait s’arrêter quand l’information manque.', 'Verify: CI covers known regressions, but not every agent failure. Next proof point: compare repeat runs on synthetic tasks and check that the agent stops when evidence is missing.')}</li>
+          <li>{tx(lang, 'Observer et intervenir : un journal aide à comprendre un échec. La suite est de mesurer durée, coût et reprises humaines sur une exécution réelle, et de montrer qu’un opérateur peut la mettre en pause ou la réorienter.', 'Observe and intervene: a timeline helps explain a failure. The next step is to measure runtime, cost, and human rework on a live run, then show that an operator can pause or redirect it.')}</li>
+        </ul>
+        <h4>{tx(lang, 'Le rôle de l’ingénieur', 'Where the engineer fits')}</h4>
+        <p>{tx(lang, 'Écrire du code reste utile. Quand un agent peut prendre en charge l’implémentation, je définis les critères d’acceptation, je limite ses droits et je m’appuie sur les tests et la revue du diff pour décider de livrer ou de reprendre le travail.', 'Writing code still matters. When an agent can take on implementation, I define acceptance criteria, limit its permissions, and use test results and diff review to decide whether to ship or intervene.')}</p>
+      </div>
+    </div>
+  </article>;
 }
 
 export function BadmintonProject({ lang }) {
@@ -78,6 +104,7 @@ export function BadmintonProject({ lang }) {
 }
 
 const topics = [
+  { id: 'cang-jie', fr: 'Cang Jié', en: 'Cang Jié' },
   { id: 'poc-qa', fr: 'Agent Playwright', en: 'Playwright agent' },
   { id: 'yolo-badminton', fr: 'YOLO Badminton', en: 'YOLO Badminton' },
   { id: 'pdf-verifier', fr: 'PDF Verifier', en: 'PDF Verifier' },
@@ -213,8 +240,8 @@ export function AboutSection({ lang }) {
         <ol className="profile-steps">{manifesto.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}</ol>
         <div className="experience">
           <h3>{en ? 'Automation & AI' : 'Automatisation & IA'}</h3>
-          <p>Fortil · Mutuelle de Poitiers Assurances</p>
-          <p>{en ? 'Playwright / TypeScript, GitLab CI/CD, and Python / LLM orchestration for QA: generating, diagnosing, and repairing tests.' : 'Playwright / TypeScript, GitLab CI/CD et orchestration Python / LLM pour la QA : génération, diagnostic et auto-correction de tests.'}</p>
+          <p>{tx(lang, 'Mission dans le secteur de l’assurance', 'Insurance software engagement')}</p>
+          <p>{en ? 'I led the technical refactor and co-developed the regression platform with Playwright, TypeScript, GitLab CI, and ReportPortal. An AI workflow helps the team triage failures from reports and logs; engineers validate the diagnosis.' : 'J’ai piloté la refonte technique et co-développé la plateforme de non-régression avec Playwright, TypeScript, GitLab CI et ReportPortal. Un workflow IA propose un diagnostic à partir des rapports et des logs, que l’équipe vérifie.'}</p>
           <a className="text-link" href={asset(cvFile(lang))} download>{en ? 'Download my CV' : 'Télécharger mon CV'}</a>
         </div>
       </div>

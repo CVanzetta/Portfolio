@@ -6,7 +6,7 @@ import { projectTranslations, secondaryTranslations } from './content.en';
 import './style.css';
 import './editorial.css';
 import './agentic.css';
-import { SiteHeader, SiteLogo, Hero, BadmintonProject, TopicNav, ProjectDetails, AlgoShowcase, ProfessionalPOC, AboutSection, usePageExperience } from './PortfolioExperience';
+import { SiteHeader, SiteLogo, Hero, CangJieProject, BadmintonProject, TopicNav, ProjectDetails, AlgoShowcase, ProfessionalPOC, AboutSection, usePageExperience } from './PortfolioExperience';
 import SnakeEvolution from './SnakeEvolution';
 import AnalyticsConsent from './AnalyticsConsent';
 import WindowBar from './RetroWindow';
@@ -201,6 +201,7 @@ function App() {
       <div className="section-title"><h2>{tx(lang, 'Projets', 'Projects')}</h2></div>
       <TopicNav lang={lang}/>
       <div className="project-list">
+        <CangJieProject lang={lang}/>
         <ProfessionalPOC lang={lang}/>
         <BadmintonProject lang={lang}/>
         {localizedProjects.map(project => <Project project={project} lang={lang} key={project.id}/>)}
